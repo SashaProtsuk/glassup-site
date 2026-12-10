@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GLASS UP — strona w przygotowaniu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --blue: #419EBD;
+      --dark: #1E1E1E;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--white);
+      color: var(--dark);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-align: center;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    h1 {
+      font-size: clamp(48px, 12vw, 120px);
+      font-weight: 700;
+    }
+    .line {
+      width: 64px;
+      height: 4px;
+      margin: 28px auto;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+    p {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GLASS UP</h1>
+    <div class="line"></div>
+    <p>Strona w przygotowaniu</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Windows and Google Drive service files: never publish
+desktop.ini
+Thumbs.db
+~$*
+*.tmp
+.tmp.drive*/
