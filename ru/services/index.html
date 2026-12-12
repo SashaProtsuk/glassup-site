@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="theme-b">
-  <!-- Русская страница «Услуги и цены» (ТЗ 4.3, тексты 2.1–2.11). Карточки главной ведут сюда на якоря #szyby, #ramy, #regulacja, #kamien, #metal, #akryl.
+  <!-- Русская страница «Услуги и цены» (ТЗ 4.3, тексты 2.1–2.11). Карточки главной ведут сюда на якоря #glass, #frames, #adjustment, #stone, #metal, #acrylic.
        [ЖДЁМ] — ждём ответа друга (на сайте пока общая фраза); [ПРОВЕРИТЬ] — Claude дописал по смыслу, друг подтверждает. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4.5C5 3.7 5.7 3 6.5 3H9l1.5 4.5-1.9 1.4c1 2.4 4 5.4 6.4 6.4l1.4-1.9L21 15v2.5c0 .8-.7 1.5-1.5 1.5C11.5 19 5 12.5 5 4.5z"/></symbol>
@@ -30,21 +30,20 @@
       <a class="logo" href="../"><img src="../../assets/logo/logo-main-on-dark.svg" alt="GLASS UP&nbsp;— на главную" width="74" height="44"></a>
       <nav class="menu menu-desk" aria-label="Меню">
         <a href="./" aria-current="page">Услуги и цены</a>
-        <a href="../galeria/">Галерея</a>
-        <a href="../kontakt/">Контакты</a>
-        <!-- PL: польской страницы ещё нет (шаг 5) — пока ведёт на польскую главную; потом поменять на ../../uslugi/ -->
-        <div class="lang"><a href="../../" lang="pl" hreflang="pl">PL</a><span aria-hidden="true">·</span><span aria-current="page">RU</span></div>
+        <a href="../gallery/">Галерея</a>
+        <a href="../contact/">Контакты</a>
       </nav>
+      <!-- PL: польской страницы ещё нет (шаг 5) — пока ведёт на польскую главную; потом поменять на ../../services/ -->
+      <div class="lang"><a href="../../" lang="pl" hreflang="pl">PL</a><span aria-hidden="true">·</span><span aria-current="page">RU</span></div>
       <a class="tel-text" href="tel:+48573257500">+48 573 257 500</a>
-      <a class="btn btn-call" href="tel:+48573257500"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+      <a class="btn btn-call" href="tel:+48573257500"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="btn-text">Позвонить</span></a>
     </div>
   </header>
   <nav class="menu-mob" aria-label="Меню">
     <div class="wrap menu">
       <a href="./" aria-current="page">Услуги и цены</a>
-      <a href="../galeria/">Галерея</a>
-      <a href="../kontakt/">Контакты</a>
-      <div class="lang"><a href="../../" lang="pl" hreflang="pl">PL</a><span aria-hidden="true">·</span><span aria-current="page">RU</span></div>
+      <a href="../gallery/">Галерея</a>
+      <a href="../contact/">Контакты</a>
     </div>
   </nav>
 
@@ -61,12 +60,12 @@
         <!-- [ЖДЁМ] правильно ли писать цены нетто и какая ставка VAT — друг -->
         <p class="lead">Цены&nbsp;— нетто (без VAT). Точную цену назовём бесплатно&nbsp;— по&nbsp;фото или после осмотра.</p>
         <nav class="pills" aria-label="Услуги на этой странице">
-          <a href="#szyby">Стёкла</a>
-          <a href="#ramy">Рамы</a>
-          <a href="#regulacja">Регулировка и демонтаж</a>
-          <a href="#kamien">Камень</a>
+          <a href="#glass">Стёкла</a>
+          <a href="#frames">Рамы</a>
+          <a href="#adjustment">Регулировка и демонтаж</a>
+          <a href="#stone">Камень</a>
           <a href="#metal">Металл</a>
-          <a href="#akryl">Акрил и спецстекло</a>
+          <a href="#acrylic">Акрил и спецстекло</a>
         </nav>
       </div>
     </section>
@@ -76,10 +75,10 @@
         <div class="svc-group">
           <h2 class="section-title">Окна и стёкла</h2>
 
-          <article class="svc" id="szyby" aria-labelledby="szyby-t">
+          <article class="svc" id="glass" aria-labelledby="glass-t">
             <img class="svc-img" src="../../assets/img/card-glass-800.webp" srcset="../../assets/img/card-glass-400.webp 400w, ../../assets/img/card-glass-800.webp 800w, ../../assets/img/card-glass-1200.webp 1200w" sizes="(min-width: 1264px) 500px, (min-width: 1024px) 40vw, 100vw" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="svc-body">
-              <h3 class="svc-title" id="szyby-t">Удаление царапин и полировка стёкол</h3>
+              <h3 class="svc-title" id="glass-t">Удаление царапин и полировка стёкол</h3>
               <p class="svc-text">Шлифуем и полируем стекло прямо на объекте: окна и стеклопакеты, витрины, стеклянные фасады, ограждения и двери. Убираем дефекты от лёгких потёртостей до глубоких царапин&nbsp;— без замены стекла. Это быстрее и дешевле, чем менять стеклопакет.</p>
               <p class="svc-sub">Частые проблемы</p>
               <ul class="svc-problems">
@@ -98,10 +97,10 @@
             </div>
           </article>
 
-          <article class="svc" id="ramy" aria-labelledby="ramy-t">
+          <article class="svc" id="frames" aria-labelledby="frames-t">
             <img class="svc-img" src="../../assets/img/card-frames-800.webp" srcset="../../assets/img/card-frames-400.webp 400w, ../../assets/img/card-frames-800.webp 800w" sizes="(min-width: 1264px) 500px, (min-width: 1024px) 40vw, 100vw" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="svc-body">
-              <h3 class="svc-title" id="ramy-t">Реставрация оконных рам</h3>
+              <h3 class="svc-title" id="frames-t">Реставрация оконных рам</h3>
               <!-- [ЖДЁМ] какие рамы — ПВХ, алюминий, дерево — друг -->
               <p class="svc-text">Восстанавливаем оконные рамы без замены окна: убираем царапины, потёртости, сколы и вмятины на профилях. Рама снова выглядит как новая.</p>
               <p class="svc-sub">Частые проблемы</p>
@@ -120,10 +119,10 @@
             </div>
           </article>
 
-          <article class="svc" id="regulacja" aria-labelledby="regulacja-t">
+          <article class="svc" id="adjustment" aria-labelledby="adjustment-t">
             <img class="svc-img" src="../../assets/img/card-mechanics-800.webp" srcset="../../assets/img/card-mechanics-400.webp 400w, ../../assets/img/card-mechanics-800.webp 800w" sizes="(min-width: 1264px) 500px, (min-width: 1024px) 40vw, 100vw" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="svc-body">
-              <h3 class="svc-title" id="regulacja-t">Регулировка, ремонт и демонтаж окон</h3>
+              <h3 class="svc-title" id="adjustment-t">Регулировка, ремонт и демонтаж окон</h3>
               <!-- [ЖДЁМ] точный список работ — друг -->
               <p class="svc-text">Регулируем створки, чтобы окно плотно закрывалось и не продувало. Ремонтируем и меняем фурнитуру: ручки, петли, механизмы. Аккуратно снимаем стёкла и окна.</p>
               <p class="svc-sub">Частые проблемы</p>
@@ -146,10 +145,10 @@
         <div class="svc-group">
           <h2 class="section-title">Другие поверхности</h2>
 
-          <article class="svc" id="kamien" aria-labelledby="kamien-t">
+          <article class="svc" id="stone" aria-labelledby="stone-t">
             <img class="svc-img" src="../../assets/img/card-stone-800.webp" srcset="../../assets/img/card-stone-400.webp 400w, ../../assets/img/card-stone-800.webp 800w" sizes="(min-width: 1264px) 500px, (min-width: 1024px) 40vw, 100vw" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="svc-body">
-              <h3 class="svc-title" id="kamien-t">Полировка камня</h3>
+              <h3 class="svc-title" id="stone-t">Полировка камня</h3>
               <!-- [ПРОВЕРИТЬ] конгломерат -->
               <p class="svc-text">Шлифуем и полируем натуральный и искусственный камень: мрамор, гранит, кварцит, конгломерат, керамогранит и плитку. Подоконники, столешницы, полы, фасады.</p>
               <p class="svc-sub">Частые проблемы</p>
@@ -190,10 +189,10 @@
             </div>
           </article>
 
-          <article class="svc" id="akryl" aria-labelledby="akryl-t">
+          <article class="svc" id="acrylic" aria-labelledby="acrylic-t">
             <img class="svc-img" src="../../assets/img/card-acrylic-800.webp" srcset="../../assets/img/card-acrylic-400.webp 400w, ../../assets/img/card-acrylic-800.webp 800w" sizes="(min-width: 1264px) 500px, (min-width: 1024px) 40vw, 100vw" width="800" height="500" alt="" loading="lazy" decoding="async">
             <div class="svc-body">
-              <h3 class="svc-title" id="akryl-t">Полировка акрила, оргстекла и специального стекла</h3>
+              <h3 class="svc-title" id="acrylic-t">Полировка акрила, оргстекла и специального стекла</h3>
               <!-- [ЖДЁМ] что из этого делаете — друг -->
               <p class="svc-text">Полируем акрил, оргстекло (плексиглас) и поликарбонат. Работаем со специальным стеклом: закалённым, многослойным, зеркалами.</p>
               <p class="svc-sub">Частые проблемы</p>
@@ -277,15 +276,15 @@
         <nav class="foot-col" aria-label="Меню внизу">
           <p class="foot-head">Меню</p>
           <a href="./" aria-current="page">Услуги и цены</a>
-          <a href="../galeria/">Галерея</a>
-          <a href="../kontakt/">Контакты</a>
+          <a href="../gallery/">Галерея</a>
+          <a href="../contact/">Контакты</a>
           <div class="lang"><a href="../../" lang="pl" hreflang="pl">PL</a><span aria-hidden="true">·</span><span aria-current="page">RU</span></div>
         </nav>
       </div>
       <div class="foot-legal">
         <!-- [ЖДЁМ] название фирмы по документам&nbsp;— поставить перед NIP -->
         <span>NIP 5423466085</span>
-        <a href="../polityka-prywatnosci/">Политика конфиденциальности</a>
+        <a href="../privacy-policy/">Политика конфиденциальности</a>
         <span>© 2026 GLASS UP</span>
       </div>
     </div>
