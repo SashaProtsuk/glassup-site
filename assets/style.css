@@ -51,6 +51,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
 body { margin: 0; font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.5; color: var(--dark); background: var(--white); }
+/* Низ сайта всегда у нижнего края экрана, даже на короткой странице (Галерея, 404) */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+main { flex: 1 0 auto; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
 p, ul { margin: 0; }
@@ -192,15 +195,140 @@ a { color: inherit; }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 14px; }
 @media (min-width: 900px) { .foot-in { grid-template-columns: 1.4fr 1fr 1fr; } }
 
+/* ---------- Внутренние страницы (шаг 4, 12.12.2026): Услуги и цены, Галерея, Контакты, Политика, 404 ---------- */
+/* Текущая страница в меню — жирно и с голубой чертой снизу, как текущий язык */
+.menu a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--blue); }
+.menu a[aria-current="page"]:hover { text-decoration: none; }
+@media (min-width: 1100px) { html { scroll-padding-top: 100px; } }
+
+/* Начало страницы: полоса с тем же фото фасада, что на главной (вариант B) */
+.page-head { position: relative; overflow: hidden; isolation: isolate; background: var(--gray-50); }
+.page-head-in { position: relative; z-index: 1; padding-top: 32px; padding-bottom: 40px; }
+.page-head h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.05; }
+.page-head .h1-long { font-size: clamp(26px, 7.5vw, 56px); }   /* длинное слово («конфиденциальности») должно влезть в телефон */
+.page-head .lead { margin-top: 12px; }
+@media (min-width: 768px) { .page-head-in { padding-top: 56px; padding-bottom: 64px; } }
+
+/* Быстрые ссылки к услугам («таблетки») */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.pills a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.pills a:hover { border-color: var(--blue); }
+@media (min-width: 768px) { .pills { gap: 10px; margin-top: 28px; } .pills a { padding: 8px 18px; font-size: 16px; } }
+
+/* Услуги и цены: блок услуги. Телефон и планшет — фото сверху; компьютер — фото, цена и кнопка слева, описание справа */
+.svc-list { background: var(--gray-50); }
+.svc-group + .svc-group { margin-top: 56px; }
+.svc-group > .section-title { margin-bottom: 20px; }
+.svc { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.svc + .svc { margin-top: 20px; }
+.svc-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--blue-100); }
+.svc-body { padding: 20px 20px 4px; }
+.svc-title { font-size: 24px; }
+.svc-text { margin-top: 10px; }
+.svc-sub { margin-top: 18px; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.svc-problems { display: grid; gap: 6px; margin-top: 8px; padding: 0; list-style: none; }
+.svc-problems li { position: relative; padding-left: 22px; }
+.svc-problems li::before { content: ""; position: absolute; left: 3px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.svc-info { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-weight: 700; }
+.svc-info .i { margin-top: 1px; color: var(--blue); }
+.svc-foot { display: grid; gap: 12px; align-content: start; padding: 16px 20px 20px; }
+.price-box { padding: 12px 16px; border-radius: 12px; background: var(--blue-50); }
+.price-label { display: block; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.price-value { display: block; margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.25; }
+@media (min-width: 700px) {
+  .svc-img { aspect-ratio: 2 / 1; }
+  .svc-body { padding: 28px 32px 8px; }
+  .svc-foot { grid-template-columns: 1fr auto; align-items: center; padding: 16px 32px 28px; }
+}
+@media (min-width: 1024px) {
+  .svc { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; grid-template-areas: "img body" "foot body"; }
+  .svc-img { grid-area: img; aspect-ratio: 16 / 10; }
+  .svc-body { grid-area: body; padding: 36px 40px; }
+  .svc-foot { grid-area: foot; grid-template-columns: 1fr; align-items: stretch; padding: 24px; }
+  .svc-title { font-size: 28px; }
+}
+
+/* Как мы работаем: 4 шага (телефон — столбиком, планшет — по два, компьютер — в строку) */
+.steps { display: grid; gap: 12px; margin-top: 28px; padding: 0; list-style: none; }
+/* Телефон: номер слева от заголовка — компактнее */
+.steps li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.step-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 20px; font-weight: 700; }
+.steps h3 { font-size: 20px; }
+.steps p { grid-column: 2; color: var(--muted); font-size: 16px; }
+@media (min-width: 700px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .steps li { display: block; padding: 22px 20px 24px; }
+  .steps h3 { margin-top: 16px; }
+  .steps p { margin-top: 6px; }
+}
+@media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Условия: список с галочками */
+.terms-sec { background: var(--blue-50); }
+.terms { display: grid; gap: 14px 40px; margin-top: 24px; padding: 0; list-style: none; }
+.terms li { display: flex; align-items: flex-start; gap: 12px; }
+.terms .i { margin-top: 1px; color: var(--blue); }
+@media (min-width: 768px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; } }
+
+/* Блок связи внизу внутренних страниц */
+.contact-lead { margin-top: 12px; }
+
+/* Контакты */
+.page-head .big-tel { margin-top: 20px; }
+.tel-note { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.tel-note .i { width: 22px; height: 22px; color: var(--blue); }
+.page-head .mail-link { margin-top: 14px; }
+.page-head .actions { margin-top: 28px; }
+.contact-page .actions { flex-direction: column; align-items: stretch; }
+.btn-note { margin-top: 10px; font-size: 15px; color: var(--muted); }
+@media (min-width: 900px) {
+  .contact-page { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 64px; }
+  .contact-page .actions { margin-top: 0; }
+}
+.info-list { display: grid; gap: 20px; padding: 0; list-style: none; }
+.info-list li { display: flex; align-items: flex-start; gap: 14px; }
+.info-list .fact-ico { margin-top: -6px; }
+@media (min-width: 768px) { .info-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } }
+
+/* Галерея (пока «скоро»): крупная строка и кнопки внутри рамки */
+.teaser-box .teaser-lead { margin-top: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.teaser-box .actions { margin-top: 20px; }
+
+/* Политика конфиденциальности: удобный для чтения текст */
+.prose { max-width: 760px; }
+.prose h2 { margin-top: 40px; font-size: 24px; }
+.prose p, .prose ul { margin-top: 12px; }
+.prose ul { padding-left: 22px; }
+.prose li + li { margin-top: 6px; }
+.prose li::marker { color: var(--blue); }
+.prose a { text-decoration-color: var(--blue); text-underline-offset: 3px; }
+.summary { padding: 20px 24px; border: 1px solid var(--blue-100); border-radius: var(--radius); background: var(--blue-50); }
+.summary p { margin-top: 0; }
+.prose .muted { margin-top: 32px; color: var(--muted); }
+@media (min-width: 768px) { .prose h2 { font-size: 28px; } }
+
+/* Страница 404: польский и русский рядом (на телефоне — один под другим) */
+.nf-title-ru { margin-top: 8px; font-size: clamp(26px, 5vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.bar-in > .logo + .tel-text { margin-left: auto; }   /* шапка без меню (404): номер и кнопка — справа */
+.nf { display: grid; gap: 40px; }
+.nf p { margin-top: 10px; }
+.nf .nf-lang { margin-top: 0; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.nf .actions { margin-top: 20px; }
+.nf-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; padding: 0; list-style: none; }
+.nf-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (min-width: 768px) { .nf { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
 /* ---------- Вариант B: тёмные шапка, первый экран и блок связи ---------- */
 .theme-b .bar, .theme-b .menu-mob { background: var(--dark); color: var(--white); border-color: var(--line-dark); }
 .theme-b .soon { background: rgba(65, 158, 189, .3); }
-.theme-b .hero { background: var(--dark); color: var(--white); }
-.theme-b .note, .theme-b .contact .hint { color: var(--muted-dark); }
+.theme-b .hero, .theme-b .page-head { background: var(--dark); color: var(--white); }
+.theme-b .note, .theme-b .contact .hint, .theme-b .page-head .btn-note { color: var(--muted-dark); }
 .theme-b .fact-ico { background: rgba(65, 158, 189, .2); }
-.theme-b .hero .btn-dark, .theme-b .contact .btn-dark { background: var(--white); color: var(--dark); }
-.theme-b .hero .btn-dark:hover, .theme-b .contact .btn-dark:hover { background: var(--blue-100); }
-.theme-b .hero .btn-ghost, .theme-b .contact .btn-ghost { border-color: rgba(255, 255, 255, .45); }
+.theme-b .hero .btn-dark, .theme-b .contact .btn-dark, .theme-b .page-head .btn-dark { background: var(--white); color: var(--dark); }
+.theme-b .hero .btn-dark:hover, .theme-b .contact .btn-dark:hover, .theme-b .page-head .btn-dark:hover { background: var(--blue-100); }
+.theme-b .hero .btn-ghost, .theme-b .contact .btn-ghost, .theme-b .page-head .btn-ghost { border-color: rgba(255, 255, 255, .45); }
+.theme-b .page-head .pills a { border-color: rgba(255, 255, 255, .4); }
+.theme-b .page-head .pills a:hover { border-color: var(--blue); background: rgba(65, 158, 189, .25); }
 .theme-b .contact { background: var(--dark); color: var(--white); }
 .theme-b .foot { border-top: 1px solid var(--line-dark); }
 
