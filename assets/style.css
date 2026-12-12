@@ -99,7 +99,7 @@ a { color: inherit; }
 }
 .menu-desk, .tel-text { display: none; }
 .menu-mob { background: var(--white); border-bottom: 1px solid var(--line); font-size: 15px; }
-.menu-mob .menu { min-height: 46px; }
+.menu-mob .menu { min-height: 46px; justify-content: center; }   /* по центру (Александр, 12.12.2026) */
 @media (min-width: 1100px) {
   .menu-mob { display: none; }
   .bar-in { height: 76px; gap: 28px; }
