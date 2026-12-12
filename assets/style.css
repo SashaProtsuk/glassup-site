@@ -72,7 +72,8 @@ a { color: inherit; }
 .btn-ghost:hover { border-color: var(--blue); }
 .actions { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 600px) { .actions { flex-direction: row; flex-wrap: wrap; } }
-/* «Пришлите фото»: на телефоне — SMS (можно приложить фото), на компьютере — письмо */
+/* Только для старых черновиков ru/a.html и ru/b.html (там «Пришлите фото» на телефоне — SMS). Удалить вместе с ними.
+   С 12.12.2026 «Пришлите фото» везде открывает письмо (решение Александра). */
 .only-desk { display: none !important; }
 @media (hover: hover) and (pointer: fine) {
   .only-touch { display: none !important; }
@@ -160,9 +161,10 @@ a { color: inherit; }
 .more { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; }
 .more .i { width: 20px; height: 20px; color: var(--blue); transition: transform .2s; }
 .card:hover .more .i { transform: translateX(3px); }
-.card-lead .card-title { font-size: 24px; }
-/* Телефон: главная карточка (стекло) — крупная, остальные компактные: фото слева, текст справа */
+/* Все карточки одной ширины (решение Александра 12.12.2026).
+   Телефон: все во всю ширину; главная (стекло) — с большим фото, остальные компактные: фото слева, текст справа */
 @media (max-width: 699px) {
+  .card-lead .card-title { font-size: 24px; }
   .card:not(.card-lead) { flex-direction: row; }
   .card:not(.card-lead) .card-img { width: 34%; min-height: 100%; aspect-ratio: auto; }
   .card:not(.card-lead) .card-body { gap: 6px; padding: 14px 14px 16px; }
@@ -170,22 +172,15 @@ a { color: inherit; }
   .card:not(.card-lead) .card-text { font-size: 15px; }
   .card:not(.card-lead) .price, .card:not(.card-lead) .more { font-size: 15px; }
 }
-@media (min-width: 700px) {
-  .cards { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .cards-main .card-lead { grid-column: 1 / -1; }
-}
+/* Планшет: все карточки одинаковые, по одной в ряд — фото слева, текст справа */
 @media (min-width: 700px) and (max-width: 1023px) {
-  .card-lead { flex-direction: row; }
-  .card-lead .card-img { width: 50%; aspect-ratio: auto; }
+  .cards { gap: 20px; }
+  .card { flex-direction: row; }
+  .card-img { flex: none; width: 260px; aspect-ratio: auto; }
 }
+/* Компьютер: по 3 одинаковые карточки в ряд */
 @media (min-width: 1024px) {
   .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .cards-main { grid-template-columns: 1.45fr 1fr 1fr; }
-  .cards-main .card-lead { grid-column: auto; }
-  .card-lead .card-title { font-size: 26px; }
-  /* Верхний ряд: главная карточка выше — фото соседних растягиваем, чтобы не было пустоты */
-  .cards-main .card:not(.card-lead) .card-img { flex: 1 1 0; min-height: 160px; aspect-ratio: auto; }
-  .cards-main .card:not(.card-lead) .card-body { flex: 0 0 auto; }
 }
 
 /* Галерея (коротко) */
