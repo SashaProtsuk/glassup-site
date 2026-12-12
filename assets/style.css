@@ -86,7 +86,6 @@ a { color: inherit; }
 .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; }
 .menu a { padding: 8px 0; text-decoration: none; }
 .menu a:hover { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.soon { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: var(--blue-100); font-size: 14px; line-height: 22px; vertical-align: 1px; }
 .lang { display: flex; align-items: center; }
 .lang a, .lang span { padding: 8px 6px; text-decoration: none; }
 .lang [aria-current] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--blue); }
@@ -320,7 +319,6 @@ a { color: inherit; }
 
 /* ---------- Вариант B: тёмные шапка, первый экран и блок связи ---------- */
 .theme-b .bar, .theme-b .menu-mob { background: var(--dark); color: var(--white); border-color: var(--line-dark); }
-.theme-b .soon { background: rgba(65, 158, 189, .3); }
 .theme-b .hero, .theme-b .page-head { background: var(--dark); color: var(--white); }
 .theme-b .note, .theme-b .contact .hint, .theme-b .page-head .btn-note { color: var(--muted-dark); }
 .theme-b .fact-ico { background: rgba(65, 158, 189, .2); }
