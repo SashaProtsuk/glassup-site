@@ -161,27 +161,12 @@ a { color: inherit; }
 .more { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; }
 .more .i { width: 20px; height: 20px; color: var(--blue); transition: transform .2s; }
 .card:hover .more .i { transform: translateX(3px); }
-/* Все карточки одной ширины (решение Александра 12.12.2026).
-   Телефон: все во всю ширину; главная (стекло) — с большим фото, остальные компактные: фото слева, текст справа */
-@media (max-width: 699px) {
-  .card-lead .card-title { font-size: 24px; }
-  .card:not(.card-lead) { flex-direction: row; }
-  .card:not(.card-lead) .card-img { width: 34%; min-height: 100%; aspect-ratio: auto; }
-  .card:not(.card-lead) .card-body { gap: 6px; padding: 14px 14px 16px; }
-  .card:not(.card-lead) .card-title { font-size: 18px; }
-  .card:not(.card-lead) .card-text { font-size: 15px; }
-  .card:not(.card-lead) .price, .card:not(.card-lead) .more { font-size: 15px; }
-}
-/* Планшет: все карточки одинаковые, по одной в ряд — фото слева, текст справа */
-@media (min-width: 700px) and (max-width: 1023px) {
-  .cards { gap: 20px; }
-  .card { flex-direction: row; }
-  .card-img { flex: none; width: 260px; aspect-ratio: auto; }
-}
-/* Компьютер: по 3 одинаковые карточки в ряд */
-@media (min-width: 1024px) {
-  .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-}
+/* Все карточки одинаковые: одной ширины, фото сверху, текст под ним (решения Александра 12.12.2026).
+   Телефон — по одной в ряд, планшет — по две, компьютер — по три */
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+/* Планшет: третья карточка группы одна в ряду — ставим её по центру, той же ширины */
+@media (min-width: 700px) and (max-width: 1023px) { .card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); } }
+@media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 
 /* Галерея (коротко) */
 .teaser-box { display: flex; flex-direction: column; gap: 16px; padding: 28px 24px; border: 1px solid var(--blue-100); border-radius: 20px; background: var(--blue-50); }
