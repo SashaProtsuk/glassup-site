@@ -302,6 +302,16 @@ a { color: inherit; }
 .teaser-box .teaser-lead { margin-top: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
 .teaser-box .actions { margin-top: 20px; }
 
+/* Галерея: «Как мы работаем» — свои фото с объектов (13.12.2026). Телефон — по одному, с 700 px — три в ряд */
+.work-grid { display: grid; gap: 16px; margin-top: 24px; }
+.work-item { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.work-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--blue-100); }
+.work-item figcaption { padding: 14px 18px 16px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.work-note { margin-top: 20px; color: var(--muted); }
+.work-sec + .section { padding-top: 0; }   /* рамка «пришлите фото» сразу под фото, без двойного отступа */
+@media (min-width: 700px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1024px) { .work-grid { gap: 24px; margin-top: 32px; } }
+
 /* Политика конфиденциальности: удобный для чтения текст */
 .prose { max-width: 760px; }
 .prose h2 { margin-top: 40px; font-size: 24px; }
