@@ -49,7 +49,7 @@
 
 /* ---------- Основа ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 140px; }   /* переход к якорю (#glass и т. п.) — ниже шапки и кнопки «Наверх»: 61 + 12 + 48 + 19 px */
 body { margin: 0; font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.5; color: var(--dark); background: var(--white); }
 /* Низ сайта всегда у нижнего края экрана, даже на короткой странице (Галерея, 404) */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
@@ -202,7 +202,7 @@ a { color: inherit; }
 /* Текущая страница в меню — жирно и с голубой чертой снизу, как текущий язык */
 .menu a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--blue); }
 .menu a[aria-current="page"]:hover { text-decoration: none; }
-@media (min-width: 1100px) { html { scroll-padding-top: 100px; } }
+@media (min-width: 1100px) { html { scroll-padding-top: 160px; } }   /* шапка 77 + кнопка 12 + 48 + 23 px */
 
 /* Начало страницы: полоса с тем же фото фасада, что на главной (вариант B) */
 .page-head { position: relative; overflow: hidden; isolation: isolate; background: var(--gray-50); }
@@ -359,6 +359,17 @@ a { color: inherit; }
 .theme-b .page-head .pills a:hover { border-color: var(--blue); background: rgba(65, 158, 189, .25); }
 .theme-b .contact { background: var(--dark); color: var(--white); }
 .theme-b .foot { border-top: 1px solid var(--line-dark); }
+
+/* ---------- Кнопка «Наверх» (14.12.2026, решения Александра; ТЗ 4.1) ----------
+   Круглая тёмная со стрелкой, по центру сразу под шапкой: 60 px шапки + 1 px линии + 12 px отступа (на компьютере шапка 76 px).
+   Появляется, когда страницу пролистали больше чем на один экран (assets/to-top.js). Без JavaScript её нет (атрибут hidden). */
+.to-top { position: fixed; top: 73px; left: 50%; z-index: 15; display: grid; place-items: center; width: 48px; height: 48px; margin: 0 0 0 -24px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: var(--dark); color: var(--white); box-shadow: 0 6px 18px rgba(30, 30, 30, .28); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility 0s .2s, background-color .2s; }
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s, visibility 0s, background-color .2s; }
+.to-top[hidden] { display: none; }
+@media (hover: hover) { .to-top:hover { background: #3A3A3A; } }
+@media (min-width: 1100px) { .to-top { top: 89px; } }
+@media print { .to-top { display: none; } }
+.bar:focus { outline: none; }   /* после нажатия кнопки фокус уходит в шапку (для клавиатуры и программ чтения с экрана) — без рамки */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
