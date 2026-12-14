@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body class="theme-b">
-  <!-- Русская страница «Галерея» (ТЗ 4.4, тексты 3.1): с 13.12.2026 — блок «Как мы работаем»: 3 своих фото с объектов (тексты 3.1); пары «до/после» пока «скоро».
+  <!-- Русская страница «Галерея» (ТЗ 4.4, тексты 3.1): с 14.12.2026 — три блока (Александр): «До и после» (главный, первым; фото пока нет — «скоро»), «Как мы работаем» (3 своих фото, 13.12.2026, без изменений), «Фото с объектов» (все 26 фото из photos\Objects плиткой; нажатие открывает фото крупно; без скриптов).
        К запуску: пары «до/после» (два фото рядом, на телефоне одно под другим), подписи «До» / «После» и подпись к паре (тексты 3.2). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4.5C5 3.7 5.7 3 6.5 3H9l1.5 4.5-1.9 1.4c1 2.4 4 5.4 6.4 6.4l1.4-1.9L21 15v2.5c0 .8-.7 1.5-1.5 1.5C11.5 19 5 12.5 5 4.5z"/></symbol>
@@ -54,12 +54,22 @@
         </picture>
       </div>
       <div class="wrap page-head-in">
-        <h1>Галерея работ</h1>
-        <p class="lead">Фото с&nbsp;наших объектов: так мы убираем царапины со&nbsp;стёкол.</p>
+        <h1>Галерея</h1>
+        <p class="lead">Тут вы можете найти фотографии с&nbsp;наших объектов: фото до и&nbsp;после, фото нашего процесса и&nbsp;прочие фото нашей работы.</p>
       </div>
     </section>
 
-    <section class="section work-sec" aria-labelledby="work-title">
+    <section class="section gal-sec" aria-labelledby="ba-title">
+      <div class="wrap">
+        <h2 class="section-title" id="ba-title">До и после</h2>
+        <div class="teaser-box gal-soon">
+          <span class="teaser-ico"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
+          <p class="teaser-lead">Скоро здесь появятся фото «до и&nbsp;после» с&nbsp;наших объектов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gal-sec" aria-labelledby="work-title">
       <div class="wrap">
         <h2 class="section-title" id="work-title">Как мы работаем</h2>
         <div class="work-grid">
@@ -76,7 +86,41 @@
             <figcaption>Следим за температурой стекла</figcaption>
           </figure>
         </div>
-        <p class="work-note">Фото «до и&nbsp;после» скоро появятся здесь&nbsp;же.</p>
+      </div>
+    </section>
+
+    <section class="section gal-sec" aria-labelledby="photos-title">
+      <div class="wrap">
+        <h2 class="section-title" id="photos-title">Фото с объектов</h2>
+        <p class="photos-note">Нажмите на фото, чтобы открыть его крупно.</p>
+        <ul class="photo-grid">
+          <li><a href="../../assets/img/obj-25-1600.webp"><img src="../../assets/img/obj-25-sq-600.webp" srcset="../../assets/img/obj-25-sq-300.webp 300w, ../../assets/img/obj-25-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Полируем стеклопакет на козлах" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-16-960.webp"><img src="../../assets/img/obj-16-sq-600.webp" srcset="../../assets/img/obj-16-sq-300.webp 300w, ../../assets/img/obj-16-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Балконная дверь: царапины обведены маркером" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-23-1200.webp"><img src="../../assets/img/obj-23-sq-600.webp" srcset="../../assets/img/obj-23-sq-300.webp 300w, ../../assets/img/obj-23-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Полировка стекла: края закрыты оранжевой лентой" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-24-1600.webp"><img src="../../assets/img/obj-24-sq-600.webp" srcset="../../assets/img/obj-24-sq-300.webp 300w, ../../assets/img/obj-24-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Раздвижная дверь на балкон во время работ" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-02-960.webp"><img src="../../assets/img/obj-02-sq-600.webp" srcset="../../assets/img/obj-02-sq-300.webp 300w, ../../assets/img/obj-02-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Полировальная машинка на стеклопакете" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-09-1600.webp"><img src="../../assets/img/obj-09-sq-600.webp" srcset="../../assets/img/obj-09-sq-300.webp 300w, ../../assets/img/obj-09-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Осмотр стекла с фонариком: подтёки и размеченные царапины" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-21-1600.webp"><img src="../../assets/img/obj-21-sq-600.webp" srcset="../../assets/img/obj-21-sq-300.webp 300w, ../../assets/img/obj-21-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Полировка большого окна с выходом на балкон" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-19-1200.webp"><img src="../../assets/img/obj-19-sq-600.webp" srcset="../../assets/img/obj-19-sq-300.webp 300w, ../../assets/img/obj-19-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Царапины на стекле отмечены зелёным маркером" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-07-960.webp"><img src="../../assets/img/obj-07-sq-600.webp" srcset="../../assets/img/obj-07-sq-300.webp 300w, ../../assets/img/obj-07-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет с краями, закрытыми оранжевой лентой" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-17-1200.webp"><img src="../../assets/img/obj-17-sq-600.webp" srcset="../../assets/img/obj-17-sq-300.webp 300w, ../../assets/img/obj-17-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Большое стекло с разметкой синей лентой" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-20-1600.webp"><img src="../../assets/img/obj-20-sq-600.webp" srcset="../../assets/img/obj-20-sq-300.webp 300w, ../../assets/img/obj-20-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Полировка окна на балкон" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-26-1200.webp"><img src="../../assets/img/obj-26-sq-600.webp" srcset="../../assets/img/obj-26-sq-300.webp 300w, ../../assets/img/obj-26-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Скол у кромки стекла обведён маркером" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-10-1600.webp"><img src="../../assets/img/obj-10-sq-600.webp" srcset="../../assets/img/obj-10-sq-300.webp 300w, ../../assets/img/obj-10-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Окно в защитной плёнке: осмотр стекла с фонариком" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-13-1600.webp"><img src="../../assets/img/obj-13-sq-600.webp" srcset="../../assets/img/obj-13-sq-300.webp 300w, ../../assets/img/obj-13-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет на козлах перед окном" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-18-1200.webp"><img src="../../assets/img/obj-18-sq-600.webp" srcset="../../assets/img/obj-18-sq-300.webp 300w, ../../assets/img/obj-18-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стекло с разметкой царапин" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-01-960.webp"><img src="../../assets/img/obj-01-sq-600.webp" srcset="../../assets/img/obj-01-sq-300.webp 300w, ../../assets/img/obj-01-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет на козлах, царапины размечены" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-11-1600.webp"><img src="../../assets/img/obj-11-sq-600.webp" srcset="../../assets/img/obj-11-sq-300.webp 300w, ../../assets/img/obj-11-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет на козлах в пустой комнате" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-05-960.webp"><img src="../../assets/img/obj-05-sq-600.webp" srcset="../../assets/img/obj-05-sq-300.webp 300w, ../../assets/img/obj-05-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет на козлах и рабочая лампа" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-14-1600.webp"><img src="../../assets/img/obj-14-sq-600.webp" srcset="../../assets/img/obj-14-sq-300.webp 300w, ../../assets/img/obj-14-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Окно с разметкой оранжевой лентой и стеклопакет на козлах" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-03-960.webp"><img src="../../assets/img/obj-03-sq-600.webp" srcset="../../assets/img/obj-03-sq-300.webp 300w, ../../assets/img/obj-03-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакеты на козлах в здании на стройке" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-12-1600.webp"><img src="../../assets/img/obj-12-sq-600.webp" srcset="../../assets/img/obj-12-sq-300.webp 300w, ../../assets/img/obj-12-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Рабочее место у окна: стеклопакет на козлах" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-04-960.webp"><img src="../../assets/img/obj-04-sq-600.webp" srcset="../../assets/img/obj-04-sq-300.webp 300w, ../../assets/img/obj-04-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Стеклопакет на козлах, вид сбоку" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-15-1600.webp"><img src="../../assets/img/obj-15-sq-600.webp" srcset="../../assets/img/obj-15-sq-300.webp 300w, ../../assets/img/obj-15-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Комната на стройке: окно с разметкой и стеклопакет на козлах" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-06-960.webp"><img src="../../assets/img/obj-06-sq-600.webp" srcset="../../assets/img/obj-06-sq-300.webp 300w, ../../assets/img/obj-06-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Мастер GLASS UP полирует стеклопакет" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-08-1600.webp"><img src="../../assets/img/obj-08-sq-600.webp" srcset="../../assets/img/obj-08-sq-300.webp 300w, ../../assets/img/obj-08-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Пирометр у стекла во время полировки" loading="lazy" decoding="async"></a></li>
+          <li><a href="../../assets/img/obj-22-1200.webp"><img src="../../assets/img/obj-22-sq-600.webp" srcset="../../assets/img/obj-22-sq-300.webp 300w, ../../assets/img/obj-22-sq-600.webp 600w" sizes="(min-width: 1264px) 288px, (min-width: 1024px) calc(25vw - 28px), (min-width: 700px) calc(33vw - 30px), calc(50vw - 24px)" width="600" height="600" alt="Балконная дверь: царапины обведены зелёным маркером" loading="lazy" decoding="async"></a></li>
+        </ul>
       </div>
     </section>
 
@@ -85,7 +129,7 @@
         <div class="teaser-box">
           <span class="teaser-ico"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
           <div>
-            <p class="teaser-lead">А пока пришлите фото вашего дефекта&nbsp;— оценим бесплатно.</p>
+            <p class="teaser-lead">Пришлите фото вашего дефекта&nbsp;— оценим бесплатно.</p>
             <div class="actions">
               <a class="btn btn-call" href="tel:+48573257500"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
               <a class="btn btn-dark" href="mailto:info@glassup.pro?subject=%D0%9E%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D1%84%D0%BE%D1%82%D0%BE&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%81%D1%8B%D0%BB%D0%B0%D1%8E%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8."><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Пришлите фото&nbsp;— назовём цену</a>
@@ -101,7 +145,7 @@
       <div class="foot-in">
         <div class="foot-brand">
           <img src="../../assets/logo/logo-main-on-dark.svg" alt="GLASS UP" width="94" height="56" loading="lazy">
-          <p>Полировка стекла и удаление царапин · Базируемся в Белостоке&nbsp;— Работаем по всей Польше</p>
+          <p>Реновация окон и не только · Базируемся в Белостоке&nbsp;— Работаем по всей Польше</p>
         </div>
         <div class="foot-col">
           <p class="foot-head">Связь</p>

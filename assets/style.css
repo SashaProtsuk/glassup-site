@@ -120,8 +120,6 @@ a { color: inherit; }
 .lead { max-width: 640px; margin-top: 12px; font-size: 17px; }
 .hero .actions { margin-top: 20px; }
 .note { margin-top: 12px; font-size: 15px; color: var(--muted); }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 28px; padding: 0; list-style: none; }
-.facts li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; }
 .fact-ico { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-100); color: var(--blue); }
 .fact-ico .i { width: 22px; height: 22px; }
 @media (min-width: 768px) {
@@ -131,9 +129,7 @@ a { color: inherit; }
   .hero h1 { margin-top: 12px; }
   .lead { margin-top: 16px; font-size: 20px; }
   .hero .actions { margin-top: 24px; }
-  .facts { grid-template-columns: repeat(2, auto); justify-content: start; gap: 16px 48px; margin-top: 40px; }
 }
-@media (min-width: 1024px) { .facts { grid-template-columns: repeat(4, auto); gap: 16px 36px; margin-top: 44px; } }
 /* Фон первого экрана: фото стеклянного фасада, затемнённое почти до чёрного (как стр. 6 гайдлайна; вариант B, выбран 12.12.2026) */
 .hero-photo { position: absolute; inset: 0; z-index: 0; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -293,10 +289,14 @@ a { color: inherit; }
   .contact-page { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 64px; }
   .contact-page .actions { margin-top: 0; }
 }
-.info-list { display: grid; gap: 20px; padding: 0; list-style: none; }
+/* Пункты под первым экраном — ровно по центру своего белого блока (Александр, 14.12.2026): одним столбцом посередине страницы;
+   на высоком экране блок занимает всё место до низа сайта, и пункты стоят посередине по высоте */
+.info-list { display: grid; gap: 20px; max-width: 640px; margin: 0 auto; padding: 0; list-style: none; }
 .info-list li { display: flex; align-items: flex-start; gap: 14px; }
 .info-list .fact-ico { margin-top: -6px; }
-@media (min-width: 768px) { .info-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } }
+@media (min-width: 768px) { .info-list { gap: 24px; } }
+.main-fill { display: flex; flex-direction: column; }
+.main-fill > .info-sec { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; }
 
 /* Галерея (пока «скоро»): крупная строка и кнопки внутри рамки */
 .teaser-box .teaser-lead { margin-top: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
@@ -307,10 +307,21 @@ a { color: inherit; }
 .work-item { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .work-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--blue-100); }
 .work-item figcaption { padding: 14px 18px 16px; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.work-note { margin-top: 20px; color: var(--muted); }
-.work-sec + .section { padding-top: 0; }   /* рамка «пришлите фото» сразу под фото, без двойного отступа */
+.gal-sec + .section { padding-top: 0; }   /* разделы галереи идут подряд на белом фоне — между ними один отступ, а не два */
 @media (min-width: 700px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 @media (min-width: 1024px) { .work-grid { gap: 24px; margin-top: 32px; } }
+
+/* Галерея с 14.12.2026 — три блока (Александр): «До и после» (пока «скоро»), «Как мы работаем», «Фото с объектов».
+   «Фото с объектов»: квадратные плитки, нажатие открывает фото крупно (обычная ссылка на картинку, без скриптов).
+   Телефон — по 2 в ряд, планшет — по 3, компьютер — по 4. Картинки грузятся по мере прокрутки (loading="lazy"). */
+.gal-soon { margin-top: 24px; }
+.photos-note { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+.photo-grid a { display: block; overflow: hidden; border-radius: 12px; background: var(--blue-100); }
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
+.photo-grid a:hover img { transform: scale(1.04); }
+@media (min-width: 700px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1024px) { .gal-soon { margin-top: 32px; } .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
 
 /* Политика конфиденциальности: удобный для чтения текст */
 .prose { max-width: 760px; }
