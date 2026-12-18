@@ -49,7 +49,7 @@
 
 /* ---------- Основа ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 140px; }   /* переход к якорю (#glass и т. п.) — ниже шапки и кнопки «Наверх»: 61 + 12 + 48 + 19 px */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 140px; background: var(--dark); }   /* переход к якорю (#glass и т. п.) — ниже шапки и кнопки «Наверх»: 61 + 12 + 48 + 19 px; тёмный фон виден только за краем страницы (пружинка iPhone) — под цвет низа и шапки, без белой вспышки (18.12.2026) */
 body { margin: 0; font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.5; color: var(--dark); background: var(--white); }
 /* Низ сайта всегда у нижнего края экрана, даже на короткой странице (Галерея, 404) */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
@@ -306,7 +306,8 @@ a { color: inherit; }
 .teaser-box .teaser-lead { margin-top: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
 .teaser-box .actions { margin-top: 20px; }
 
-/* Галерея «До и после» (18.12.2026): пары рядом; с 700 px — пара по центру, до 840 px (подробно — README, «ДЛЯ CLAUDE») */
+/* «До и после» (галерея и рамка «Галерея» на главной; 18.12.2026, решения Александра): телефон — в паре фото рядом, пары одна под другой;
+   с 700 px — 3 пары в ряд на всю ширину, в паре «До» над «После». Подписей к парам нет */
 .ba-list { display: grid; gap: 28px; margin-top: 20px; }
 .ba-pair { margin: 0; }
 .ba-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -315,13 +316,17 @@ a { color: inherit; }
 .ba-photo:hover img { transform: scale(1.03); }
 .ba-tag { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(30, 30, 30, .85); color: var(--white); font-size: 14px; font-weight: 700; line-height: 1.3; }
 .ba-tag-after { background: var(--blue); color: var(--dark); }
-.ba-pair figcaption { margin-top: 10px; font-size: 17px; font-weight: 700; line-height: 1.3; }
 @media (min-width: 700px) {
-  .ba-list { gap: 40px; margin-top: 28px; }
-  .ba-pair { width: 100%; max-width: 840px; margin: 0 auto; }
-  .ba-photos { gap: 12px; }
+  .ba-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .ba-photos { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .ba-tag { left: 12px; top: 12px; padding: 6px 14px; font-size: 16px; }
-  .ba-pair figcaption { margin-top: 14px; text-align: center; }
+}
+/* Главная: пары — внутри рамки «Галерея», под текстом, на всю её ширину */
+.teaser-gal .ba-list { margin-top: 8px; }
+@media (min-width: 768px) {
+  .teaser-gal { flex-wrap: wrap; }
+  .teaser-gal .teaser-txt { flex: 1 1 0; min-width: 0; }
+  .teaser-gal .ba-list { flex: 0 0 100%; margin-top: 0; }
 }
 
 /* Галерея «Как мы работаем» (18.12.2026): 6 этапов, номер — кружок на углу фото; телефон — по 2, с 700 px — по 3 */
@@ -345,7 +350,7 @@ a { color: inherit; }
 .photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
 .photo-grid a:hover img { transform: scale(1.04); }
 @media (min-width: 700px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-@media (min-width: 1024px) { .ba-list { margin-top: 32px; } .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
+@media (min-width: 1024px) { .ba-list { gap: 24px; margin-top: 32px; } .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
 
 /* Политика конфиденциальности: удобный для чтения текст */
 .prose { max-width: 760px; }
@@ -394,6 +399,37 @@ a { color: inherit; }
 @media (min-width: 1100px) { .to-top { top: 89px; } }
 @media print { .to-top { display: none; } }
 .bar:focus { outline: none; }   /* после нажатия кнопки фокус уходит в шапку (для клавиатуры и программ чтения с экрана) — без рамки */
+
+/* ---------- Крупный просмотр фото (18.12.2026, решения Александра; assets/lightbox.js) ----------
+   Фото поверх страницы: крестик; стрелки и свайп — фото своего блока по кругу; закрыть — крестик, тёмный фон, Esc, «назад».
+   Телефон: крестик справа вверху, стрелки внизу; с 768 px — стрелки по бокам. Без JavaScript — ссылка на картинку, как раньше */
+.lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: #121212; color: var(--white); overscroll-behavior: contain; }   /* сплошной: страница под фото не просвечивает */
+.lb::backdrop { background: #121212; }
+.lb-stage { position: absolute; top: 64px; right: 8px; bottom: 76px; left: 8px; }
+.lb-img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lb.is-loading .lb-img { visibility: hidden; }
+.lb.is-loading .lb-stage::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px solid rgba(255, 255, 255, .25); border-top-color: var(--white); border-radius: 50%; animation: lb-spin .8s linear infinite; }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: rgba(30, 30, 30, .8); color: var(--white); cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+.lb-btn[hidden] { display: none; }
+@media (hover: hover) { .lb-btn:hover { background: #3A3A3A; } }
+.lb-close { top: 8px; right: 8px; }
+.lb-prev { bottom: 14px; left: 16px; }
+.lb-next { bottom: 14px; right: 16px; }
+.lb-info { position: absolute; top: 18px; left: 16px; display: flex; align-items: center; gap: 10px; margin: 0; color: #D9D9D9; font-size: 15px; line-height: 1.3; }
+.lb-tag { padding: 4px 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: #2A2A2A; color: var(--white); font-weight: 700; }
+.lb-tag.is-after { border-color: var(--blue); background: var(--blue); color: var(--dark); }
+.lb-tag:empty { display: none; }
+@media (min-width: 768px) {
+  .lb-stage { top: 76px; right: 88px; bottom: 40px; left: 88px; }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev, .lb-next { top: 50%; bottom: auto; margin-top: -24px; }
+  .lb-prev { left: 20px; }
+  .lb-next { right: 20px; }
+  .lb-info { top: 28px; left: 24px; font-size: 16px; }
+}
+html.lb-open { overflow: hidden; }   /* страница под просмотром не листается */
+@media print { .lb { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

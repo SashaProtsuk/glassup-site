@@ -14,6 +14,7 @@
   <link rel="preload" href="assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/to-top.js" defer></script>
+  <script src="assets/lightbox.js" defer></script>
 </head>
 <body class="theme-b">
   <!-- Польская главная (ТЗ 4.2; перевод одобренных русских текстов, раздел 1). Оформление — вариант B, как у русской ru/index.html.
@@ -61,7 +62,7 @@
       </div>
       <div class="wrap hero-in">
         <p class="eyebrow">Renowacja okien i&nbsp;nie tylko</p>
-        <h1>Rysa znika.<br>Szyba zostaje.</h1>
+        <h1>Rysa znikaje.<br>Szyba zostaje.</h1>
         <p class="lead">Usuwamy rysy z&nbsp;szyb bez ich wymiany&nbsp;— bezpośrednio na obiekcie, w&nbsp;całej Polsce. Odnawiamy ramy okienne, polerujemy kamień, metal i&nbsp;akryl.</p>
         <div class="actions">
           <a class="btn btn-call" href="tel:+48573257500"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń</a>
@@ -139,14 +140,35 @@
       </div>
     </section>
 
+    <!-- Галерея: с 18.12.2026 в рамке — те же 3 пары «до/после», что в галерее (фото грузятся лениво); крупный просмотр — assets/lightbox.js -->
     <section class="section" aria-labelledby="gallery-title">
       <div class="wrap">
-        <div class="teaser-box">
+        <div class="teaser-box teaser-gal">
           <span class="teaser-ico"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
-          <div>
+          <div class="teaser-txt">
             <h2 class="section-title" id="gallery-title">Galeria</h2>
             <p>Zdjęcia „przed i&nbsp;po”, etapy naszej pracy i&nbsp;zdjęcia z&nbsp;obiektów.</p>
             <a class="link-more" href="gallery/">Otwórz galerię<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="ba-list">
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="assets/img/ba-1-before-1200.webp"><img src="assets/img/ba-1-before-800.webp" srcset="assets/img/ba-1-before-480.webp 480w, assets/img/ba-1-before-600.webp 600w, assets/img/ba-1-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Przed: rysa na szybie zespolonej zaznaczona markerem" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">Przed</span></a>
+                <a class="ba-photo" href="assets/img/ba-1-after-1200.webp"><img src="assets/img/ba-1-after-800.webp" srcset="assets/img/ba-1-after-480.webp 480w, assets/img/ba-1-after-600.webp 600w, assets/img/ba-1-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Po: ta sama szyba bez rysy, za oknem podwórko i dom" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">Po</span></a>
+              </div>
+            </figure>
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="assets/img/ba-2-before-1200.webp"><img src="assets/img/ba-2-before-800.webp" srcset="assets/img/ba-2-before-480.webp 480w, assets/img/ba-2-before-600.webp 600w, assets/img/ba-2-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Przed: długa pozioma rysa na szybie zaznaczona markerem" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">Przed</span></a>
+                <a class="ba-photo" href="assets/img/ba-2-after-1200.webp"><img src="assets/img/ba-2-after-800.webp" srcset="assets/img/ba-2-after-480.webp 480w, assets/img/ba-2-after-600.webp 600w, assets/img/ba-2-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Po: ta sama szyba bez rysy, za oknem podwórko z trawnikiem" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">Po</span></a>
+              </div>
+            </figure>
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="assets/img/ba-3-before-1200.webp"><img src="assets/img/ba-3-before-800.webp" srcset="assets/img/ba-3-before-480.webp 480w, assets/img/ba-3-before-600.webp 600w, assets/img/ba-3-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Przed: cienka zakrzywiona rysa na szybie zaznaczona różowym markerem" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">Przed</span></a>
+                <a class="ba-photo" href="assets/img/ba-3-after-1200.webp"><img src="assets/img/ba-3-after-800.webp" srcset="assets/img/ba-3-after-480.webp 480w, assets/img/ba-3-after-600.webp 600w, assets/img/ba-3-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="Po: to samo miejsce na szybie bez rysy, za oknem drzewa" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">Po</span></a>
+              </div>
+            </figure>
           </div>
         </div>
       </div>

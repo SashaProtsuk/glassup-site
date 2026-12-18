@@ -14,6 +14,7 @@
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/to-top.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
 </head>
 <body class="theme-b">
   <!-- Русская главная. Оформление — вариант B (тёмный), его выбрал Александр 12.12.2026. -->
@@ -140,14 +141,35 @@
       </div>
     </section>
 
+    <!-- Галерея: с 18.12.2026 в рамке — те же 3 пары «до/после», что в галерее (фото грузятся лениво); крупный просмотр — assets/lightbox.js -->
     <section class="section" aria-labelledby="gallery-title">
       <div class="wrap">
-        <div class="teaser-box">
+        <div class="teaser-box teaser-gal">
           <span class="teaser-ico"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
-          <div>
+          <div class="teaser-txt">
             <h2 class="section-title" id="gallery-title">Галерея</h2>
             <p>Фото «до и&nbsp;после», этапы нашей работы и&nbsp;фото с&nbsp;объектов.</p>
             <a class="link-more" href="gallery/">Открыть галерею<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="ba-list">
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="../assets/img/ba-1-before-1200.webp"><img src="../assets/img/ba-1-before-800.webp" srcset="../assets/img/ba-1-before-480.webp 480w, ../assets/img/ba-1-before-600.webp 600w, ../assets/img/ba-1-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="До: царапина на стеклопакете обведена маркером" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">До</span></a>
+                <a class="ba-photo" href="../assets/img/ba-1-after-1200.webp"><img src="../assets/img/ba-1-after-800.webp" srcset="../assets/img/ba-1-after-480.webp 480w, ../assets/img/ba-1-after-600.webp 600w, ../assets/img/ba-1-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="После: то же стекло без царапины, за окном двор и дом" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">После</span></a>
+              </div>
+            </figure>
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="../assets/img/ba-2-before-1200.webp"><img src="../assets/img/ba-2-before-800.webp" srcset="../assets/img/ba-2-before-480.webp 480w, ../assets/img/ba-2-before-600.webp 600w, ../assets/img/ba-2-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="До: длинная горизонтальная царапина на стекле обведена маркером" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">До</span></a>
+                <a class="ba-photo" href="../assets/img/ba-2-after-1200.webp"><img src="../assets/img/ba-2-after-800.webp" srcset="../assets/img/ba-2-after-480.webp 480w, ../assets/img/ba-2-after-600.webp 600w, ../assets/img/ba-2-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="После: то же стекло без царапины, за окном двор с газоном" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">После</span></a>
+              </div>
+            </figure>
+            <figure class="ba-pair">
+              <div class="ba-photos">
+                <a class="ba-photo" href="../assets/img/ba-3-before-1200.webp"><img src="../assets/img/ba-3-before-800.webp" srcset="../assets/img/ba-3-before-480.webp 480w, ../assets/img/ba-3-before-600.webp 600w, ../assets/img/ba-3-before-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="До: тонкая изогнутая царапина на стекле обведена розовым маркером" loading="lazy" decoding="async"><span class="ba-tag" aria-hidden="true">До</span></a>
+                <a class="ba-photo" href="../assets/img/ba-3-after-1200.webp"><img src="../assets/img/ba-3-after-800.webp" srcset="../assets/img/ba-3-after-480.webp 480w, ../assets/img/ba-3-after-600.webp 600w, ../assets/img/ba-3-after-800.webp 800w" sizes="(min-width: 1264px) 357px, (min-width: 1024px) calc(33.33vw - 64px), (min-width: 768px) calc(33.33vw - 62px), (min-width: 700px) calc(33.33vw - 43px), calc(50vw - 49px)" width="800" height="1067" alt="После: то же место на стекле без царапины, за окном деревья" loading="lazy" decoding="async"><span class="ba-tag ba-tag-after" aria-hidden="true">После</span></a>
+              </div>
+            </figure>
           </div>
         </div>
       </div>
