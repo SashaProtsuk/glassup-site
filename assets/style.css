@@ -405,6 +405,7 @@ a { color: inherit; }
    Телефон: крестик справа вверху, стрелки внизу; с 768 px — стрелки по бокам. Без JavaScript — ссылка на картинку, как раньше */
 .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: #121212; color: var(--white); overscroll-behavior: contain; }   /* сплошной: страница под фото не просвечивает */
 .lb::backdrop { background: #121212; }
+.lb:focus { outline: none; }   /* фокус при открытии — на самом окне, без рамки (рамка — только у кнопок, когда до них дошли клавишей Tab) */
 .lb-stage { position: absolute; top: 64px; right: 8px; bottom: 76px; left: 8px; }
 .lb-img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .lb.is-loading .lb-img { visibility: hidden; }

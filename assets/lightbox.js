@@ -8,7 +8,7 @@
     ? { box: 'Podgląd zdjęcia', close: 'Zamknij', prev: 'Poprzednie zdjęcie', next: 'Następne zdjęcie' }
     : { box: 'Просмотр фото', close: 'Закрыть', prev: 'Предыдущее фото', next: 'Следующее фото' };
   var SEL = 'a.ba-photo, .photo-grid a';
-  var items = [], idx = 0, opener = null, isOpen = false, fromPop = false, multi = false, x0 = 0, y0 = 0;
+  var items = [], idx = 0, opener = null, isOpen = false, fromPop = false, multi = false, kbd = false, x0 = 0, y0 = 0;
 
   function btn(cls, label, d) {
     return '<button class="lb-btn ' + cls + '" type="button" aria-label="' + label + '" title="' + label + '">' +
@@ -16,6 +16,7 @@
   }
   dlg.className = 'lb';
   dlg.setAttribute('aria-label', T.box);
+  dlg.tabIndex = -1;   // фокус при открытии — на само окно, а не на крестик: иначе iPhone рисует вокруг крестика голубое кольцо (18.12.2026)
   dlg.innerHTML = btn('lb-close', T.close, 'M6 6l12 12M18 6L6 18') +
     '<p class="lb-info"><span class="lb-tag"></span><span class="lb-count"></span></p>' +
     '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
@@ -54,6 +55,7 @@
     document.documentElement.classList.add('lb-open');
     if (sb > 0) document.body.style.paddingRight = sb + 'px';
     dlg.showModal();
+    dlg.focus({ preventScroll: true });
     show(Math.max(0, items.indexOf(a)));
     history.pushState({ glassupLb: 1 }, '');   // «назад» закрывает просмотр, а не уводит со страницы
   }
@@ -67,7 +69,7 @@
     document.body.style.paddingRight = '';
     img.removeAttribute('src');
     dlg.classList.remove('is-loading');
-    if (opener) opener.focus({ preventScroll: true });
+    if (opener && kbd) opener.focus({ preventScroll: true });   // открыли клавишей — фокус обратно на фото; касанием и мышью — браузер сам, без голубой рамки на iPhone
     var st = history.state;
     if (!fromPop && st && st.glassupLb) history.back();
     fromPop = false;
@@ -113,6 +115,7 @@
     var a = e.target.closest ? e.target.closest(SEL) : null;
     if (!a || dlg.contains(a)) return;
     e.preventDefault();
+    kbd = e.detail === 0;   // клик от клавиши Enter — detail 0
     open(a);
   });
 })();
