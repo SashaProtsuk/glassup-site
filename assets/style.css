@@ -80,7 +80,10 @@ a { color: inherit; }
 .bar { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
 .bar-in { display: flex; align-items: center; gap: 12px; height: 60px; }
 .logo { display: block; flex: none; }
-.logo img { width: auto; height: 44px; }
+.logo img { width: auto; height: 26px; }   /* логотип без подписи, знак слева (18.12.2026): на узком телефоне ниже — рядом язык и «Позвонить» */
+@media (min-width: 360px) { .logo img { height: 28px; } }
+@media (min-width: 390px) { .logo img { height: 40px; } }
+@media (min-width: 480px) { .logo img { height: 44px; } }
 .bar .btn-call { margin-left: auto; min-height: 44px; padding: 6px 14px; }
 .bar .btn-call .i { width: 22px; height: 22px; }
 .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; }
@@ -92,7 +95,8 @@ a { color: inherit; }
 /* Языки — в верхней строке, рядом с кнопкой звонка (12.12.2026): тогда меню на телефоне — в одну строку, шрифты прежние */
 .bar .lang { flex: none; margin-left: auto; font-size: 15px; }
 .bar .lang ~ .btn-call { margin-left: 0; }
-@media (max-width: 389px) { .bar .lang > span { display: none; } }   /* узкий телефон (уже 390 px): виден только язык, на который переключиться */
+@media (max-width: 479px) { .bar .lang > span { display: none; } }   /* телефон (уже 480 px): виден только язык, на который переключиться (было до 389 px; с 18.12.2026 логотип шире) */
+@media (max-width: 479px) { .bar-in { gap: 8px; } .bar .btn-call { padding: 6px 12px; } }   /* 18.12.2026: чтобы логотип, язык и «Позвонить» влезали от 340 px (замер: запас от 10 px) */
 @media (max-width: 339px) {   /* самый узкий (старый iPhone SE, 320 px): кнопка звонка — только значок; подпись остаётся для программ чтения с экрана */
   .bar .lang ~ .btn-call { gap: 0; padding: 6px 9px; }
   .bar .lang ~ .btn-call .btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -189,7 +193,7 @@ a { color: inherit; }
 .foot a { color: var(--white); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 .foot-in { display: grid; gap: 28px; }
-.foot-brand img { width: auto; height: 56px; }
+.foot-brand img { width: auto; height: 48px; }
 .foot-brand p { max-width: 320px; margin-top: 14px; }
 .foot-col { display: grid; align-content: start; gap: 2px; }
 .foot-col > a { padding: 4px 0; }
@@ -298,30 +302,50 @@ a { color: inherit; }
 .main-fill { display: flex; flex-direction: column; }
 .main-fill > .info-sec { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; }
 
-/* Галерея (пока «скоро»): крупная строка и кнопки внутри рамки */
+/* Рамка-тизер («Оценка по фото» в галерее) */
 .teaser-box .teaser-lead { margin-top: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
 .teaser-box .actions { margin-top: 20px; }
 
-/* Галерея: «Как мы работаем» — свои фото с объектов (13.12.2026). Телефон — по одному, с 700 px — три в ряд */
-.work-grid { display: grid; gap: 16px; margin-top: 24px; }
-.work-item { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+/* Галерея «До и после» (18.12.2026): пары рядом; с 700 px — пара по центру, до 840 px (подробно — README, «ДЛЯ CLAUDE») */
+.ba-list { display: grid; gap: 28px; margin-top: 20px; }
+.ba-pair { margin: 0; }
+.ba-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ba-photo { position: relative; display: block; overflow: hidden; border-radius: 12px; background: var(--blue-100); }
+.ba-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .3s; }
+.ba-photo:hover img { transform: scale(1.03); }
+.ba-tag { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(30, 30, 30, .85); color: var(--white); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.ba-tag-after { background: var(--blue); color: var(--dark); }
+.ba-pair figcaption { margin-top: 10px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+@media (min-width: 700px) {
+  .ba-list { gap: 40px; margin-top: 28px; }
+  .ba-pair { width: 100%; max-width: 840px; margin: 0 auto; }
+  .ba-photos { gap: 12px; }
+  .ba-tag { left: 12px; top: 12px; padding: 6px 14px; font-size: 16px; }
+  .ba-pair figcaption { margin-top: 14px; text-align: center; }
+}
+
+/* Галерея «Как мы работаем» (18.12.2026): 6 этапов, номер — кружок на углу фото; телефон — по 2, с 700 px — по 3 */
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.work-item { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .work-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--blue-100); }
-.work-item figcaption { padding: 14px 18px 16px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.work-item figcaption { padding: 10px 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.work-item .step-num { position: absolute; left: 8px; top: 8px; width: 36px; height: 36px; font-size: 19px; box-shadow: 0 2px 8px rgba(30, 30, 30, .25); }
 .gal-sec + .section { padding-top: 0; }   /* разделы галереи идут подряд на белом фоне — между ними один отступ, а не два */
-@media (min-width: 700px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 700px) {
+  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .work-item figcaption { padding: 14px 18px 16px; font-size: 17px; }
+  .work-item .step-num { left: 12px; top: 12px; width: 44px; height: 44px; font-size: 20px; }
+}
 @media (min-width: 1024px) { .work-grid { gap: 24px; margin-top: 32px; } }
 
-/* Галерея с 14.12.2026 — три блока (Александр): «До и после» (пока «скоро»), «Как мы работаем», «Фото с объектов».
-   «Фото с объектов»: квадратные плитки, нажатие открывает фото крупно (обычная ссылка на картинку, без скриптов).
-   Телефон — по 2 в ряд, планшет — по 3, компьютер — по 4. Картинки грузятся по мере прокрутки (loading="lazy"). */
-.gal-soon { margin-top: 24px; }
+/* Галерея «Фото с объектов»: квадратные плитки-ссылки на большое фото; телефон — по 2, планшет — по 3, компьютер — по 4 */
 .photos-note { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
 .photo-grid a { display: block; overflow: hidden; border-radius: 12px; background: var(--blue-100); }
 .photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
 .photo-grid a:hover img { transform: scale(1.04); }
 @media (min-width: 700px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-@media (min-width: 1024px) { .gal-soon { margin-top: 32px; } .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
+@media (min-width: 1024px) { .ba-list { margin-top: 32px; } .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; } }
 
 /* Политика конфиденциальности: удобный для чтения текст */
 .prose { max-width: 760px; }
