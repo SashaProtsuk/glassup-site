@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://glassup.pro/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/services/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/services/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/services/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/services/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/services/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/services/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/gallery/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/gallery/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/contact/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/contact/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/privacy-policy/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/privacy-policy/"/>
+  </url>
+</urlset>

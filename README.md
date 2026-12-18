@@ -1,5 +1,5 @@
 # GLASS UP — website
 
-Website of GLASS UP, Białystok (Poland). Work in progress.
+Website of GLASS UP, Białystok (Poland): https://glassup.pro/
 
-Published with GitHub Pages: https://sashaprotsuk.github.io/glassup-site/
+Published with GitHub Pages (custom domain: file CNAME).
