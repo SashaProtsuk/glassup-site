@@ -19,10 +19,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/services/"/>
   </url>
   <url>
+    <loc>https://glassup.pro/scratch-removal/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/scratch-removal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/scratch-removal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/scratch-removal/"/>
+  </url>
+  <url>
     <loc>https://glassup.pro/ru/services/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/services/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/services/"/>
+  </url>
+  <url>
+    <loc>https://glassup.pro/ru/scratch-removal/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://glassup.pro/scratch-removal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://glassup.pro/ru/scratch-removal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glassup.pro/scratch-removal/"/>
   </url>
   <url>
     <loc>https://glassup.pro/gallery/</loc>

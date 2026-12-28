@@ -430,6 +430,30 @@ a { color: inherit; }
   .lb-info { top: 28px; left: 24px; font-size: 16px; }
 }
 html.lb-open { overflow: hidden; }   /* страница под просмотром не листается */
+/* ---------- Страница главной услуги «Usuwanie rys z szyb» (20.12.2026) ---------- */
+.topic-text { max-width: 760px; margin-top: 16px; font-size: 17px; }
+.topic-list { max-width: 760px; margin-top: 16px; }
+.topic-info .svc-info { max-width: 760px; }
+.topic-info .section-title + .svc-info { margin-top: 24px; }
+.topic-price { display: inline-block; margin-top: 20px; }
+.topic-more { margin-top: 24px; }
+.page-head .topic-price { background: rgba(255, 255, 255, .12); color: #fff; }
+.page-head .topic-price .price-label { color: rgba(255, 255, 255, .75); }
+.svc-body .topic-more { margin-top: 16px; }
+@media (min-width: 768px) { .topic-text { font-size: 18px; } }
+
+/* Блоки «Наши работы» и «Частые вопросы» (28.12.2026) */
+.cases, .faq { display: grid; gap: 16px; margin-top: 24px; }
+.gal-sec + .section.terms-sec { padding-top: 56px; }
+@media (min-width: 1000px) { .gal-sec + .section.terms-sec { padding-top: 96px; } }
+.nowrap { white-space: nowrap; }
+.case { padding: 24px; border-radius: 12px; background: #fff; }
+.case-num { margin-top: 8px; font-size: 26px; font-weight: 700; line-height: 1.2; }
+.case-text, .faq-item p { margin-top: 8px; }
+.faq { gap: 28px; }
+.case h3, .faq-item h3 { font-size: 18px; line-height: 1.35; }
+@media (min-width: 768px) { .cases, .faq { grid-template-columns: 1fr 1fr; } .faq { gap: 36px 48px; } }
+
 @media print { .lb { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
