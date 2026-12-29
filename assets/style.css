@@ -440,6 +440,7 @@ html.lb-open { overflow: hidden; }   /* страница под просмотр
 .topic-info .svc-info { max-width: 760px; }
 .topic-info .section-title + .svc-info { margin-top: 24px; }
 .topic-price { display: inline-block; margin-top: 20px; }
+.price-note { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; font-style: italic; line-height: 1.35; }
 .topic-more { margin-top: 24px; }
 .page-head .topic-price { background: rgba(255, 255, 255, .12); color: #fff; }
 .page-head .topic-price .price-label { color: rgba(255, 255, 255, .75); }
